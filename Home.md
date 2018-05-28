@@ -1,7 +1,7 @@
 Welcome to the elk wiki!
 
 # grok debugger
-## 예시
+## 예시1
 ### 원본 로그
 ~~~
 [Weather Redis Client] cache_key : INDEX_UV, address : 서울특별시 중구 태평로1가
@@ -10,3 +10,34 @@ Welcome to the elk wiki!
 ~~~
 %{SYSLOG5424SD} cache_key : %{WORD:weatherCacheKey}, address : %{GREEDYDATA:weatherAddress}
 ~~~
+
+## 예시2
+### 원본 로그
+~~~
+~~~
+### 필터링
+- (, ) 등의 escape 문자 앞에 반드시 \ 를 붙여줘야 하며
+- json 데이터 파싱시 json {} filter 를 이용한 후 mutate { add_field => "" => "%{[a][b][c]}"} 를 이용한다. 
+~~~
+    if [msg] =~ "^AICloudRequest after DM" {
+       grok {
+          match => { "msg" => "AICloudRequest after DM\(json_type\) = %{GREEDYDATA:airequest}" }
+       }
+       json {
+           source => "airequest"
+           target => "parsedJson"
+           remove_field=>["airequest"]
+       }
+       mutate {
+           add_field => {
+               "deviceTypeCode" => "%{[parsedJson][client][device_type_code]}"
+               "domain" => "%{[parsedJson][workflow_information][domain]}"
+               "intent" => "%{[parsedJson][workflow_information][intent]}"
+               "wakeupWord" => "%{[parsedJson][request][client_status][wakeup_word]}"
+               "asr_text" => "%{[parsedJson][originalEngineResult][0][text]}"
+           }
+           remove_field=>["parsedJson"]
+       }
+    }
+~~~
+
