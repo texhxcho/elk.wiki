@@ -40,4 +40,4 @@ Welcome to the elk wiki!
        }
     }
 ~~~
-
+* 참고 : https://stackoverflow.com/questions/43232683/parsing-nested-json-string-in-logstash
