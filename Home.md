@@ -65,3 +65,5 @@ Welcome to the elk wiki!
 
 
 * 참고 : https://stackoverflow.com/questions/43232683/parsing-nested-json-string-in-logstash
+https://discuss.elastic.co/t/how-to-grok-using-json-filter/94261
+https://www.elastic.co/guide/en/logstash/current/plugins-filters-json.html
