@@ -40,4 +40,28 @@ Welcome to the elk wiki!
        }
     }
 ~~~
+
+- Json 데이터와 Json 이 아닌 데이터가 섞여 있는 경우 아래와 같이 처리함
+- presentation= 이하가 Json 데이터임
+~~~
+    if [msg] =~ "^SwfResponse: SwfResponse" {
+       grok {
+          match => { "msg" => "SwfResponse: SwfResponse\(resultCode=%{GREEDYDATA}, presentation=%{GREEDYDATA:presentation}, workflowInformation=%{GREEDYDATA}" }
+       }
+       json {
+           source => "presentation"
+           target => "parsedJson"
+           remove_field=>["presentation"]
+       }
+       mutate {
+           add_field => {
+               "tts" => "%{[parsedJson][presentation][command][tts]}"
+           }
+           remove_field=>["parsedJson"]
+       }
+    }
+~~~
+
+
+
 * 참고 : https://stackoverflow.com/questions/43232683/parsing-nested-json-string-in-logstash
