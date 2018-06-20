@@ -10,28 +10,29 @@ vi  filebeat.yml
 ~~~
 
 ## 설정
+- yml 파일이므로 indent 에 주의
 ~~~
 filebeat.prospectors:
 - type: log
-enabled: true
+  enabled: true
 
-paths:
-- /myservice/service.log
+  paths:
+    - /myservice/service.log
 
-multiline.pattern: '^\['
-multiline.negate: true
-multiline.match: after
+  multiline.pattern: '^\['
+  multiline.negate: true
+  multiline.match: after
 
 logging.level: info
 logging.files:
-path: /var/log/filebeat
-name: filebeat.log
-keepfiles: 7
-permissions: 0644
+  path: /var/log/filebeat
+  name: filebeat.log
+  keepfiles: 7
+  permissions: 0644
 
 #----------------------------- Logstash output --------------------------------
 output.logstash:
-hosts: ["xx.xx.xx.xx:5044", "xx.xx.xx.xx:5044"]
+  hosts: ["xx.xx.xx.xx:5044", "xx.xx.xx.xx:5044"]
 ~~~
 
 
