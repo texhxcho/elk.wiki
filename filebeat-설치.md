@@ -33,3 +33,6 @@ permissions: 0644
 output.logstash:
 hosts: ["xx.xx.xx.xx:5044", "xx.xx.xx.xx:5044"]
 ~~~
+
+
+* https://www.elastic.co/guide/en/beats/filebeat/current/index.html
