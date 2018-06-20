@@ -1,6 +1,11 @@
 Welcome to the elk wiki!
 
 # grok debugger
+
+## 기본적인 사용 방법
+- 먼저 온라인 grok debugger 의 discover 에서 해당 로그 Raw 데이터를 넣어서 discover 버튼을 클릭함
+- 이때 나온 결과 예시를 기반으로 필요한 필드에 %{grok패턴:내가사용할필드명} 을 입력해서 작업한다.
+
 ## 예시1
 ### 원본 로그
 ~~~
